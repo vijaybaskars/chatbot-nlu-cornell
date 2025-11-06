@@ -1,11 +1,11 @@
 """
 PyTorch Dataset and DataLoader for conversation pairs
-FIXED - Proper logging imports
+FINAL - Uses standard logging only
 """
 import random
 from pathlib import Path
 from typing import List, Tuple, Optional
-import logging as log  # Use alias to avoid conflict
+import logging
 
 import torch
 from torch.utils.data import Dataset, DataLoader
@@ -19,7 +19,11 @@ from src.data.preprocessing import (
     Vocabulary
 )
 
-logger = log.getLogger(__name__)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 
 class ConversationDataset(Dataset):
@@ -176,10 +180,8 @@ def create_dataloaders(config, vocab: Vocabulary) -> Tuple[DataLoader, DataLoade
 if __name__ == "__main__":
     # Test dataset and dataloader
     from src.config import load_config
-    from src.utils import logging as custom_logging
     from src.utils.reproducibility import set_seed
     
-    custom_logging.setup_logging()
     config = load_config("config.yaml")
     
     # Use project seed
