@@ -10,15 +10,25 @@ data:
   processed_path: "data/processed"
   splits_path: "data/splits"
   
+  # Download settings
+  corpus_url: "https://www.cs.cornell.edu/~cristian/data/cornell_movie_dialogs_corpus.zip"
+  
   # Preprocessing
   vocab_size: 10000
   max_length: 20
   min_length: 3
+  min_word_freq: 3
   
   # Data splits
   train_split: 0.8
   val_split: 0.1
   test_split: 0.1
+  
+  # DataLoader settings
+  batch_size: 64
+  num_workers: 0      # Keep 0 for MPS compatibility
+  shuffle_train: true
+  pin_memory: false   # Set false for MPS
   
   # Special tokens
   pad_token: "<PAD>"
