@@ -129,12 +129,16 @@ class Decoder(nn.Module):
         embedded = self.dropout_layer(embedded)
         
         # 2. Compute attention using last layer's hidden state
-        # hidden[-1]: [batch_size, hidden_dim]
+        # hidden: [num_layers, batch_size, hidden_dim]
+        # We need: [batch_size, hidden_dim]
+        # Extract last layer's hidden state
+        decoder_hidden_for_attention = hidden[-1]  # [batch_size, hidden_dim]
+        
         # context: [batch_size, hidden_dim]
         # attention_weights: [batch_size, src_len]
         context, attention_weights = self.attention(
             encoder_outputs,
-            hidden[-1],  # Use top layer's hidden state for attention
+            decoder_hidden_for_attention,
             mask
         )
         
