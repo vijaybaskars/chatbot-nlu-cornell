@@ -266,8 +266,8 @@ def train(config, num_epochs=None):
     print(f"✅ Optimizer: Adam (lr={config.training.learning_rate})")
     
     # Training parameters
-    num_epochs = num_epochs or config.training.num_epochs
-#    num_epochs = config.training.num_epochs
+#    num_epochs = num_epochs or config.training.num_epochs
+    num_epochs = config.training.num_epochs
     grad_clip = config.training.gradient_clip
     teacher_forcing_ratio = config.training.teacher_forcing_ratio
     
