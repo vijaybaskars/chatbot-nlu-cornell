@@ -72,6 +72,14 @@ training:
   # Logging
   log_every: 100
   
+  early_stopping:
+    enabled: true
+    patience: 5
+  lr_scheduler:
+    enabled: true
+    patience: 2
+    factor: 0.5
+
 # Evaluation Configuration
 evaluation:
   metrics:
