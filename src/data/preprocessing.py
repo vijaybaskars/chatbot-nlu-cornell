@@ -57,21 +57,104 @@ class TextPreprocessor:
             text = re.sub(r'[^\w\s]', '', text)
         
         return text
-    
+
+#    def tokenize(self, text: str) -> List[str]:
+#        """
+#        Tokenize text into words
+#        
+#        Args:
+#            text: Text to tokenize
+#            
+#        Returns:
+#            List of tokens
+#        """
+#        text = self.clean_text(text)
+#        tokens = word_tokenize(text)
+#        return tokens
+
     def tokenize(self, text: str) -> List[str]:
         """
         Tokenize text into words
         
+        CRITICAL FIX: Fix contractions before tokenization to prevent fragmentation.
+        Before: "don't" → ["do", "n't"] ❌ Model can't learn fragmented words
+        After:  "don't" → ["dont"]      ✅ Model learns coherent words
+        
         Args:
             text: Text to tokenize
-            
         Returns:
             List of tokens
         """
+        # First apply existing cleaning
         text = self.clean_text(text)
+        
+        # CRITICAL FIX: Replace contractions BEFORE tokenization
+        # This prevents word_tokenize from splitting them incorrectly
+        contractions = {
+            # Negations (most common in movie dialogues)
+            "don't": "dont",
+            "can't": "cant",
+            "won't": "wont",
+            "shouldn't": "shouldnt",
+            "wouldn't": "wouldnt",
+            "couldn't": "couldnt",
+            "doesn't": "doesnt",
+            "didn't": "didnt",
+            "isn't": "isnt",
+            "aren't": "arent",
+            "wasn't": "wasnt",
+            "weren't": "werent",
+            "hasn't": "hasnt",
+            "haven't": "havent",
+            "hadn't": "hadnt",
+            
+            # Contractions with am/are/is
+            "i'm": "im",
+            "you're": "youre",
+            "he's": "hes",
+            "she's": "shes",
+            "it's": "its",
+            "we're": "were",
+            "they're": "theyre",
+            
+            # Contractions with have
+            "i've": "ive",
+            "you've": "youve",
+            "we've": "weve",
+            "they've": "theyve",
+            
+            # Contractions with will
+            "i'll": "ill",
+            "you'll": "youll",
+            "he'll": "hell",
+            "she'll": "shell",
+            "we'll": "well",
+            "they'll": "theyll",
+            
+            # Contractions with would
+            "i'd": "id",
+            "you'd": "youd",
+            "he'd": "hed",
+            "she'd": "shed",
+            "we'd": "wed",
+            "they'd": "theyd",
+            
+            # Question words
+            "what's": "whats",
+            "where's": "wheres",
+            "who's": "whos",
+            "how's": "hows",
+            "that's": "thats",
+            "there's": "theres",
+        }
+        
+        # Apply all contraction replacements
+        for old_form, new_form in contractions.items():
+            text = text.replace(old_form, new_form)
+        
+        # Now tokenize the fixed text
         tokens = word_tokenize(text)
         return tokens
-
 
 class Vocabulary:
     """Vocabulary management with special tokens"""
