@@ -2,23 +2,23 @@
 Training Summary Report
 =======================
 
-Total Epochs: 2
+Total Epochs: 15
 
 Training Loss:
-  - Initial: 3.2313
-  - Final: 2.6867
-  - Improvement: 16.9%
+  - Initial: 4.5203
+  - Final: 3.8594
+  - Improvement: 14.6%
 
 Validation Loss:
-  - Initial: 6.7938
-  - Final: 6.9056
-  - Best: 6.7938 at Epoch 1
+  - Initial: 5.5570
+  - Final: 4.9518
+  - Best: 4.8899 at Epoch 8
 
 Validation Perplexity:
-  - Initial: 892.30
-  - Final: 997.84
-  - Best: 892.30 at Epoch 1
+  - Initial: 259.04
+  - Final: 141.44
+  - Best: 132.94 at Epoch 8
 
 Observations:
   - Overfitting detected (train-val gap > 0.5)
-  - Best model saved at epoch 1
+  - Best model saved at epoch 8
