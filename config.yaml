@@ -15,7 +15,7 @@ data:
   
   # Preprocessing
   vocab_size: 5000
-  max_length: 10
+  max_length: 20
   min_length: 2
   min_word_freq: 3
   
